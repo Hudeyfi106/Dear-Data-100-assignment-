@@ -124,6 +124,9 @@ int[] stepCounts = {
   5303, 8805, 4778, 1171, 10162
 };
 
+int currentPage = 0;
+final int BARS_PER_PAGE = 10;
+
 final int CHART_TOP = 190;
 final int CHART_BOTTOM = 465;
 final int CHART_LEFT = 115;
@@ -167,10 +170,14 @@ void draw() {
     stroke(213, 207, 191);
   }
 
-  float slotWidth = (CHART_RIGHT - CHART_LEFT) / (float) dates.length;
-  float barWidth = min(100, slotWidth * 0.68);
-  for (int i = 0; i < stepCounts.length; i++) {
-    float x = CHART_LEFT + slotWidth * (i + 0.5);
+  int startIndex = currentPage * BARS_PER_PAGE;
+  int endIndex = min(startIndex + BARS_PER_PAGE, stepCounts.length);
+  int visibleCount = endIndex - startIndex;
+  float slotWidth = (CHART_RIGHT - CHART_LEFT) / (float) visibleCount;
+  float barWidth = min(64, slotWidth * 0.58);
+
+  for (int i = startIndex; i < endIndex; i++) {
+    float x = CHART_LEFT + (i - startIndex + 0.5) * slotWidth;
     float barHeight = barHeightFor(stepCounts[i], scaleMaximum);
 
     noStroke();
@@ -178,23 +185,34 @@ void draw() {
     rect(x - barWidth / 2, CHART_BOTTOM - barHeight,
          barWidth, barHeight, 8);
 
-    if (i % 5 == 0 || i == stepCounts.length - 1) {
-      fill(36, 51, 57);
-      textAlign(CENTER, BOTTOM);
-      textSize(9);
-      text(formatStepCount(stepCounts[i]), x, CHART_BOTTOM - barHeight - 7);
+    fill(36, 51, 57);
+    textAlign(CENTER, BOTTOM);
+    textSize(13);
+    text(formatStepCount(stepCounts[i]), x, CHART_BOTTOM - barHeight - 10);
 
-      fill(91, 103, 101);
-      textSize(9);
-      textAlign(CENTER, TOP);
-      text(dates[i].substring(5), x, CHART_BOTTOM + 10);
-    }
+    fill(91, 103, 101);
+    textSize(12);
+    textAlign(CENTER, TOP);
+    text(dates[i].substring(5), x, CHART_BOTTOM + 12);
   }
 
+  int pageCount = (stepCounts.length + BARS_PER_PAGE - 1) / BARS_PER_PAGE;
   fill(91, 103, 101);
   textAlign(LEFT, BASELINE);
   textSize(13);
-  text(dates.length + " days recorded", 72, 555);
+  text("Days " + (startIndex + 1) + "-" + endIndex + " of " + stepCounts.length,
+       72, 555);
+  text("Page " + (currentPage + 1) + " of " + pageCount
+       + "  |  Use left/right arrows", 72, 580);
+}
+
+void keyPressed() {
+  int pageCount = (stepCounts.length + BARS_PER_PAGE - 1) / BARS_PER_PAGE;
+  if (keyCode == RIGHT) {
+    currentPage = min(currentPage + 1, pageCount - 1);
+  } else if (keyCode == LEFT) {
+    currentPage = max(currentPage - 1, 0);
+  }
 }
 
 String formatStepCount(int steps) {
