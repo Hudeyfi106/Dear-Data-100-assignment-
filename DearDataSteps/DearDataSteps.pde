@@ -74,7 +74,22 @@ String[] dates = {
   "2026-08-23",
   "2026-08-22",
   "2026-08-21",
-  "2026-08-20"
+  "2026-08-20",
+  "2026-08-19",
+  "2026-08-18",
+  "2026-08-17",
+  "2026-08-16",
+  "2026-08-15",
+  "2026-08-14",
+  "2026-08-13",
+  "2026-08-12",
+  "2026-08-11",
+  "2026-08-10",
+  "2026-08-09",
+  "2026-08-08",
+  "2026-08-07",
+  "2026-08-06",
+  "2026-08-05"
 };
 int[] stepCounts = {
   13755, 5686, 3085, 4099, 12642,
@@ -91,7 +106,10 @@ int[] stepCounts = {
   4689, 5444, 7314, 4837, 2138,
   3943, 1144, 5975, 6304, 6738,
   8956, 3692, 3329, 1932, 5098,
-  2712, 5270, 6706, 7475, 3675
+  2712, 5270, 6706, 7475, 3675,
+  2758, 1984, 2685, 6173, 6496,
+  5311, 7801, 1172, 1374, 1085,
+  11192, 7442, 4884, 1856, 3103
 };
 
 final int CHART_TOP = 190;
@@ -149,10 +167,16 @@ void draw() {
          barWidth, barHeight, 8);
 
     if (i % 5 == 0 || i == stepCounts.length - 1) {
+      String formattedSteps = str(stepCounts[i]);
+      if (stepCounts[i] >= 10000) {
+        formattedSteps = str(stepCounts[i] / 1000) + ","
+          + nf(stepCounts[i] % 1000, 3);
+      }
+
       fill(36, 51, 57);
       textAlign(CENTER, BOTTOM);
       textSize(9);
-      text(nf(stepCounts[i]), x, CHART_BOTTOM - barHeight - 7);
+      text(formattedSteps, x, CHART_BOTTOM - barHeight - 7);
 
       fill(91, 103, 101);
       textSize(9);
