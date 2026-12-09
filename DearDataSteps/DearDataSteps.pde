@@ -14,21 +14,39 @@ String[] dates = {
   "2026-10-22",
   "2026-10-21",
   "2026-10-20",
-  "2026-10-19"
+  "2026-10-19",
+  "2026-10-18",
+  "2026-10-17",
+  "2026-10-16",
+  "2026-10-15",
+  "2026-10-14",
+  "2026-10-13",
+  "2026-10-12",
+  "2026-10-11",
+  "2026-10-10",
+  "2026-10-09",
+  "2026-10-08",
+  "2026-10-07",
+  "2026-10-06",
+  "2026-10-05",
+  "2026-10-04"
 };
 int[] stepCounts = {
   13755, 5686, 3085, 4099, 12642,
   3146, 9268, 5708, 4718, 3851,
-  4080, 9300, 4792, 4196, 4597
+  4080, 9300, 4792, 4196, 4597,
+  4597, 8936, 1907, 17431, 10963,
+  1825, 4937, 3735, 11524, 1133,
+  8209, 14332, 6455, 5165, 4413
 };
 
 final int CHART_TOP = 190;
 final int CHART_BOTTOM = 465;
 final int CHART_LEFT = 115;
-final int CHART_RIGHT = 805;
+final int CHART_RIGHT = 1115;
 
 void setup() {
-  size(920, 620);
+  size(1200, 620);
   smooth(4);
   textFont(createFont("SansSerif", 16));
 }
@@ -66,7 +84,7 @@ void draw() {
   }
 
   float slotWidth = (CHART_RIGHT - CHART_LEFT) / (float) dates.length;
-  float barWidth = min(100, slotWidth * 0.65);
+  float barWidth = min(100, slotWidth * 0.68);
   for (int i = 0; i < stepCounts.length; i++) {
     float x = CHART_LEFT + slotWidth * (i + 0.5);
     float barHeight = barHeightFor(stepCounts[i], scaleMaximum);
@@ -78,11 +96,11 @@ void draw() {
 
     fill(36, 51, 57);
     textAlign(CENTER, BOTTOM);
-    textSize(11);
+    textSize(9);
     text(nf(stepCounts[i]), x, CHART_BOTTOM - barHeight - 7);
 
     fill(91, 103, 101);
-    textSize(10);
+    textSize(9);
     textAlign(CENTER, TOP);
     text(dates[i].substring(5), x, CHART_BOTTOM + 10);
   }
