@@ -226,3 +226,12 @@ String formatStepCount(int steps) {
 float barHeightFor(int steps, int scaleMaximum) {
   return map(steps, 0, scaleMaximum, 0, CHART_BOTTOM - CHART_TOP);
 }
+class StepDay {
+  String date;
+  int steps;
+
+  StepDay(String d, int s) {
+    date = d;
+    steps = s;
+  }
+}
