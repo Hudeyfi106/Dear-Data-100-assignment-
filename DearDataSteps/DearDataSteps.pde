@@ -123,7 +123,7 @@ int[] stepCounts = {
   5439, 6820, 6078, 5249, 1981,
   5303, 8805, 4778, 1171, 10162
 };
-
+StepDay[] days = new StepDay[100];
 int currentPage = 0;
 final int BARS_PER_PAGE = 10;
 
@@ -136,6 +136,9 @@ void setup() {
   size(1200, 620);
   smooth(4);
   textFont(createFont("SansSerif", 16));
+  for (int i = 0; i < dates.length; i++) {
+    days[i] = new StepDay(dates[i], stepCounts[i]);
+  }
 }
 
 void draw() {
