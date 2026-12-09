@@ -152,9 +152,9 @@ void draw() {
   text("Daily steps", 72, 108);
 
   int scaleMaximum = 20000;
-  for (int i = 0; i < stepCounts.length; i++) {
-    if (stepCounts[i] > scaleMaximum) {
-      scaleMaximum = ((stepCounts[i] + 4999) / 5000) * 5000;
+    for (int i = 0; i < days.length; i++) {
+        if (days[i].steps > scaleMaximum) {
+            scaleMaximum = ((days[i].steps + 4999) / 5000) * 5000;
     }
   }
 
@@ -174,14 +174,14 @@ void draw() {
   }
 
   int startIndex = currentPage * BARS_PER_PAGE;
-  int endIndex = min(startIndex + BARS_PER_PAGE, stepCounts.length);
+    int endIndex = min(startIndex + BARS_PER_PAGE, days.length);
   int visibleCount = endIndex - startIndex;
   float slotWidth = (CHART_RIGHT - CHART_LEFT) / (float) visibleCount;
   float barWidth = min(64, slotWidth * 0.58);
 
   for (int i = startIndex; i < endIndex; i++) {
     float x = CHART_LEFT + (i - startIndex + 0.5) * slotWidth;
-    float barHeight = barHeightFor(stepCounts[i], scaleMaximum);
+        float barHeight = barHeightFor(days[i].steps, scaleMaximum);
 
     noStroke();
     fill(207, 91, 59);
@@ -191,26 +191,26 @@ void draw() {
     fill(36, 51, 57);
     textAlign(CENTER, BOTTOM);
     textSize(13);
-    text(formatStepCount(stepCounts[i]), x, CHART_BOTTOM - barHeight - 10);
+        text(formatStepCount(days[i].steps), x, CHART_BOTTOM - barHeight - 10);
 
     fill(91, 103, 101);
     textSize(12);
     textAlign(CENTER, TOP);
-    text(dates[i].substring(5), x, CHART_BOTTOM + 12);
+        text(days[i].date.substring(5), x, CHART_BOTTOM + 12);
   }
 
-  int pageCount = (stepCounts.length + BARS_PER_PAGE - 1) / BARS_PER_PAGE;
+    int pageCount = (days.length + BARS_PER_PAGE - 1) / BARS_PER_PAGE;
   fill(91, 103, 101);
   textAlign(LEFT, BASELINE);
   textSize(13);
-  text("Days " + (startIndex + 1) + "-" + endIndex + " of " + stepCounts.length,
+    text("Days " + (startIndex + 1) + "-" + endIndex + " of " + days.length,
        72, 555);
   text("Page " + (currentPage + 1) + " of " + pageCount
        + "  |  Use left/right arrows", 72, 580);
 }
 
 void keyPressed() {
-  int pageCount = (stepCounts.length + BARS_PER_PAGE - 1) / BARS_PER_PAGE;
+    int pageCount = (days.length + BARS_PER_PAGE - 1) / BARS_PER_PAGE;
   if (keyCode == RIGHT) {
     currentPage = min(currentPage + 1, pageCount - 1);
   } else if (keyCode == LEFT) {
