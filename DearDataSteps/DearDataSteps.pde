@@ -44,7 +44,22 @@ String[] dates = {
   "2026-09-22",
   "2026-09-21",
   "2026-09-20",
-  "2026-09-19"
+  "2026-09-19",
+  "2026-09-18",
+  "2026-09-17",
+  "2026-09-16",
+  "2026-09-15",
+  "2026-09-14",
+  "2026-09-13",
+  "2026-09-12",
+  "2026-09-11",
+  "2026-09-10",
+  "2026-09-09",
+  "2026-09-08",
+  "2026-09-07",
+  "2026-09-06",
+  "2026-09-05",
+  "2026-09-04"
 };
 int[] stepCounts = {
   13755, 5686, 3085, 4099, 12642,
@@ -55,7 +70,10 @@ int[] stepCounts = {
   8209, 14332, 6455, 5165, 4413,
   5317, 3896, 1456, 3897, 3496,
   5294, 2079, 2187, 1948, 2735,
-  4411, 4102, 5369, 6081, 4756
+  4411, 4102, 5369, 6081, 4756,
+  4756, 4258, 6680, 3389, 5666,
+  3947, 7285, 1296, 1296, 1824,
+  4689, 5444, 7314, 4837, 2138
 };
 
 final int CHART_TOP = 190;
@@ -112,15 +130,17 @@ void draw() {
     rect(x - barWidth / 2, CHART_BOTTOM - barHeight,
          barWidth, barHeight, 8);
 
-    fill(36, 51, 57);
-    textAlign(CENTER, BOTTOM);
-    textSize(9);
-    text(nf(stepCounts[i]), x, CHART_BOTTOM - barHeight - 7);
+    if (i % 5 == 0 || i == stepCounts.length - 1) {
+      fill(36, 51, 57);
+      textAlign(CENTER, BOTTOM);
+      textSize(9);
+      text(nf(stepCounts[i]), x, CHART_BOTTOM - barHeight - 7);
 
-    fill(91, 103, 101);
-    textSize(9);
-    textAlign(CENTER, TOP);
-    text(dates[i].substring(5), x, CHART_BOTTOM + 10);
+      fill(91, 103, 101);
+      textSize(9);
+      textAlign(CENTER, TOP);
+      text(dates[i].substring(5), x, CHART_BOTTOM + 10);
+    }
   }
 
   fill(91, 103, 101);
