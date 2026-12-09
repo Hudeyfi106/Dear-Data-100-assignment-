@@ -89,7 +89,17 @@ String[] dates = {
   "2026-08-08",
   "2026-08-07",
   "2026-08-06",
-  "2026-08-05"
+  "2026-08-05",
+  "2026-08-04",
+  "2026-08-03",
+  "2026-08-02",
+  "2026-08-01",
+  "2026-07-31",
+  "2026-07-30",
+  "2026-07-29",
+  "2026-07-28",
+  "2026-07-27",
+  "2026-07-26"
 };
 int[] stepCounts = {
   13755, 5686, 3085, 4099, 12642,
@@ -109,7 +119,9 @@ int[] stepCounts = {
   2712, 5270, 6706, 7475, 3675,
   2758, 1984, 2685, 6173, 6496,
   5311, 7801, 1172, 1374, 1085,
-  11192, 7442, 4884, 1856, 3103
+  11192, 7442, 4884, 1856, 3103,
+  5439, 6820, 6078, 5249, 1981,
+  5303, 8805, 4778, 1171, 10162
 };
 
 final int CHART_TOP = 190;
@@ -151,7 +163,7 @@ void draw() {
     noStroke();
     fill(91, 103, 101);
     textAlign(RIGHT, CENTER);
-    text(label, CHART_LEFT - 14, y);
+    text(formatStepCount(label), CHART_LEFT - 14, y);
     stroke(213, 207, 191);
   }
 
@@ -167,16 +179,10 @@ void draw() {
          barWidth, barHeight, 8);
 
     if (i % 5 == 0 || i == stepCounts.length - 1) {
-      String formattedSteps = str(stepCounts[i]);
-      if (stepCounts[i] >= 10000) {
-        formattedSteps = str(stepCounts[i] / 1000) + ","
-          + nf(stepCounts[i] % 1000, 3);
-      }
-
       fill(36, 51, 57);
       textAlign(CENTER, BOTTOM);
       textSize(9);
-      text(formattedSteps, x, CHART_BOTTOM - barHeight - 7);
+      text(formatStepCount(stepCounts[i]), x, CHART_BOTTOM - barHeight - 7);
 
       fill(91, 103, 101);
       textSize(9);
@@ -189,6 +195,13 @@ void draw() {
   textAlign(LEFT, BASELINE);
   textSize(13);
   text(dates.length + " days recorded", 72, 555);
+}
+
+String formatStepCount(int steps) {
+  if (steps < 10000) {
+    return str(steps);
+  }
+  return str(steps / 1000) + "," + nf(steps % 1000, 3);
 }
 
 // I turn a step count into a bar height.
